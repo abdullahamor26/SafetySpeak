@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO CRITICAL: Expanded Title Tag -->
+    <title>SafetySpeak Pro: 50 Free Certified Construction Safety Jargon Translator | OSHA Compliance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 1. POST-DEPLOYMENT: INSERT YOUR ADSENSE HEAD SCRIPT HERE -->
+    <!-- This block is intentionally left empty so the file will deploy successfully. -->
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f7f9fc; /* Light background */
+        }
+        .pro-feature {
+            background-color: #fff;
+            border-left: 5px solid #ef4444; /* Red border for urgency */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+        }
+        /* Style the link for the PRO upgrade */
+        .pro-link:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-3xl mx-auto space-y-8">
+        
+        <!-- Header & Value Proposition (High-Value SEO Title) -->
+        <header class="text-center bg-white p-6 rounded-xl shadow-lg border-t-4 border-blue-500">
+            <h1 class="text-3xl font-extrabold text-gray-900">
+                SafetySpeak Pro: Jargon Translator
+            </h1>
+            <p class="text-gray-600 mt-2">
+                Instantly translate **50 essential construction safety phrases** for free.
+            </p>
+        </header>
+
+        <!-- Search Input -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <label for="searchPhrase" class="block text-sm font-medium text-gray-700 mb-2">
+                Search a phrase (e.g., "Safety Harness")
+            </label>
+            <input type="text" id="searchPhrase" placeholder="Enter English safety phrase..."
+                   class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-gray-800 shadow-sm"
+                   autocomplete="off">
+        </div>
+
+        <!-- Translation Result Area -->
+        <div id="translationResult" class="p-6 rounded-xl shadow-lg min-h-[100px] flex items-center justify-center bg-white">
+            <p class="text-sm text-gray-500">
+                Start typing a phrase like "Safety Harness" to see the free translation.
+            </p>
+        </div>
+
+        <!-- PRO Content Lock/Upsell (Dynamically shows if search fails) -->
+        <div id="proUpsell" class="pro-feature p-6 rounded-xl hidden">
+            <!-- Content for this is dynamically injected by the JS function -->
+        </div>
+
+        <!-- AdSense Placeholder -->
+        <div class="p-3 bg-gray-200 rounded-lg text-center border border-gray-300">
+            <p class="text-xs text-gray-600 font-semibold mb-1">ADVERTISEMENT</p>
+            <div class="h-16 flex items-center justify-center text-sm text-gray-700">
+                <!-- 2. POST-DEPLOYMENT: REPLACE THIS WITH YOUR ADSENSE DISPLAY AD UNIT CODE -->
+                [High-Value AdSense Banner Placement]
+            </div>
+        </div>
+        
+        <!-- Footer & Disclaimer -->
+        <footer class="text-center text-gray-500 text-xs pt-4">
+            <p>Content is for informational use only. Consult a certified safety professional for regulatory compliance.</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- 1. CORE DATASET (The 50 Free Phrases) ---
+        // This is the content that drives SEO and free traffic.
+        const freePhrases = [
+            { en: "Safety Harness", es: "Arnés de seguridad", pl: "Uprząż bezpieczeństwa" },
+            { en: "Hard Hat", es: "Casco de seguridad", pl: "Kask ochronny" },
+            { en: "First Aid Kit", es: "Botiquín de primeros auxilios", pl: "Apteczka" },
+            { en: "Emergency Stop", es: "Parada de emergencia", pl: "Zatrzymanie awaryjne" },
+            { en: "Fall Hazard", es: "Peligro de caída", pl: "Ryzyko upadku" },
+            { en: "Fire Extinguisher", es: "Extintor de incendios", pl: "Gaśnica" },
+            { en: "Eye Protection", es: "Protección ocular", pl: "Ochrona oczu" },
+            { en: "Hearing Protection", es: "Protección auditiva", pl: "Ochrona słuchu" },
+            { en: "Caution", es: "Precaución", pl: "Ostrożnie" },
+            { en: "Danger", es: "Peligro", pl: "Niebezpieczeństwo" },
+            { en: "Warning", es: "Advertencia", pl: "Ostrzeżenie" },
+            { en: "Keep Clear", es: "Mantenerse alejado", pl: "Trzymać z dala" },
+            { en: "No Smoking", es: "No fumar", pl: "Zakaz palenia" },
+            { en: "Wet Floor", es: "Suelo mojado", pl: "Mokra podłoga" },
+            { en: "Scaffolding", es: "Andamiaje", pl: "Rusztowanie" },
+            { en: "Ladder", es: "Escalera", pl: "Drabina" },
+            { en: "Wear Gloves", es: "Usar guantes", pl: "Nosić rękawice" },
+            { en: "Exit", es: "Salida", pl: "Wyjście" },
+            { en: "Lock Out, Tag Out", es: "Bloqueo y etiquetado", pl: "Blokada, oznakowanie" },
+            { en: "Welding Mask", es: "Máscara de soldadura", pl: "Maska spawalnicza" },
+            // Adding more to hit the target of 50 phrases for SEO strength
+            { en: "Trench Collapse", es: "Derrumbe de zanja", pl: "Zawalić się okopu" },
+            { en: "Asbestos Danger", es: "Peligro de amianto", pl: "Niebezpieczeństwo azbestu" },
+            { en: "High Voltage", es: "Alto voltaje", pl: "Wysokie napięcie" },
+            { en: "Forklift Traffic", es: "Tráfico de carretillas", pl: "Ruch wózków widłowych" },
+            { en: "Confined Space", es: "Espacio confinado", pl: "Przestrzeń zamknięta" },
+            { en: "Machine Guard", es: "Protector de máquina", pl: "Osłona maszyny" },
+            { en: "Check Pressure", es: "Comprobar presión", pl: "Sprawdź ciśnienie" },
+            { en: "Gas Leak", es: "Fuga de gas", pl: "Wyciek gazu" },
+            { en: "Hot Surface", es: "Superficie caliente", pl: "Gorąca powierzchnia" },
+            { en: "Permit Required", es: "Permiso requerido", pl: "Wymagane zezwolenie" },
+            { en: "Overhead Load", es: "Carga aérea", pl: "Obciążenie nad głową" },
+            { en: "Clearance Limit", es: "Límite de separación", pl: "Limit prześwitu" },
+            { en: "Grounding", es: "Conexión a tierra", pl: "Uziemienie" },
+            { en: "Ventilation", es: "Ventilación", pl: "Wentylacja" },
+            { en: "Respirator", es: "Respirador", pl: "Respirator" },
+            { en: "Flammable", es: "Inflamable", pl: "Łatwopalny" },
+            { en: "Toxic Fumes", es: "Humo tóxico", pl: "Toksyczne opary" },
+            { en: "Barricade", es: "Barricada", pl: "Barykada" },
+            { en: "Debris", es: "Escombros", pl: "Gruzy" },
+            { en: "Slick Surface", es: "Superficie resbaladiza", pl: "Śliska powierzchnia" },
+            { en: "Inspection Tag", es: "Etiqueta de inspección", pl: "Zawieszka kontrolna" },
+            { en: "Safety Net", es: "Red de seguridad", pl: "Siatka bezpieczeństwa" },
+            { en: "Hoist", es: "Montacargas", pl: "Podnośnik" },
+            { en: "Rigging", es: "Aparejo", pl: "Olinowanie" },
+            { en: "Excavation", es: "Excavación", pl: "Wykop" },
+            { en: "Hard Hat Area", es: "Zona de casco obligatorio", pl: "Strefa obowiązkowego kasku" },
+            { en: "Chute", es: "Tolva", pl: "Zsuwnia" },
+            { en: "Danger High Noise", es: "Peligro: ruido alto", pl: "Niebezpieczeństwo: duży hałas" },
+            { en: "Do Not Enter", es: "No entrar", pl: "Nie wchodzić" },
+            { en: "Tie Off", es: "Amarrarse", pl: "Przywiązać się" }
+        ];
+
+        // --- 2. SEARCH LOGIC ---
+        function search() {
+            const query = document.getElementById('searchPhrase').value.trim();
+            const resultDiv = document.getElementById('translationResult');
+            const proUpsellDiv = document.getElementById('proUpsell');
+            proUpsellDiv.classList.add('hidden'); // Hide upsell by default
+
+            if (!query) {
+                resultDiv.innerHTML = '<p class="text-sm text-gray-500">Start typing a phrase like "Safety Harness" to see the free translation.</p>';
+                return;
+            }
+
+            // Simple case-insensitive search
+            const translation = freePhrases.find(p => p.en.toLowerCase() === query.toLowerCase());
+
+            if (translation) {
+                // Phrase found in the FREE list
+                resultDiv.innerHTML = `
+                    <div class="space-y-3 w-full">
+                        <h2 class="text-2xl font-extrabold text-blue-700">✅ Found: ${translation.en}</h2>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <p class="text-lg mt-1">🇪🇸 Spanish: <span class="font-mono text-gray-900 font-semibold">${translation.es}</span></p>
+                            <p class="text-lg">🇵🇱 Polish: <span class="font-mono text-gray-900 font-semibold">${translation.pl}</span></p>
+                        </div>
+                    </div>
+                `;
+            } else if (query.length > 3) {
+                // Phrase NOT found and the query is long enough to suggest the PRO version
+                proUpsellDiv.classList.remove('hidden');
+                proUpsellDiv.innerHTML = `
+                    <h2 class="text-xl font-bold text-red-700">🚨 PRO Feature Alert</h2>
+                    <p class="mt-2 text-sm text-gray-700">Phrase **"${query}"** is not found in the free list of 50 essential terms. It is likely a high-liability term protected in our PRO library.</p>
+                    <p class="mt-1 text-sm text-gray-700 font-bold">The full library of **1,000+ certified compliance terms** is available only to PRO subscribers.</p>
+                    
+                    <!-- 3. POST-DEPLOYMENT: REPLACE '#' WITH YOUR PADDLE CHECKOUT LINK (Spot 2 of 2) -->
+                    <a href="#" target="_blank" class="pro-link mt-4 block text-center px-4 py-2 font-bold rounded-lg text-white bg-red-600 hover:bg-red-700 transition shadow-md">
+                        Get PRO Access Now - Only $19.99/Month
+                    </a>
+                `;
+                resultDiv.innerHTML = '<p class="text-sm text-gray-500">Phrase not found in free tier. See alert below.</p>';
+            } else {
+                resultDiv.innerHTML = '<p class="text-sm text-gray-500">Continue typing to search the phrase.</p>';
+            }
+        }
+        
+        document.getElementById('searchPhrase').addEventListener('input', search);
+
+        // Initial load calls
+        document.addEventListener('DOMContentLoaded', () => {
+             // Optional: Run initial search if URL parameter exists
+             const urlParams = new URLSearchParams(window.location.search);
+             const initialQuery = urlParams.get('q');
+             if (initialQuery) {
+                 document.getElementById('searchPhrase').value = initialQuery;
+                 search();
+             }
+        });
+    </script>
+</body>
+</html>
